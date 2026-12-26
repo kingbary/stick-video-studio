@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+.venv/
+# voice model is over GitHub's 100 MB limit; SKILL.md has the download commands
+voices/
+# rendered videos can be remade from batches/
+out/*
+!out/branding/
+!out/topic-history.txt
