@@ -1,0 +1,50 @@
+"""2026-12-30: 2 videos for YouTube Shorts. Repeats the two formats that led on 12-28 (psychology, best-friend challenge).
+Both are illustrative stories; amounts are examples. Video 2: 9 + 16 = 25 dollars in the jar.
+"""
+from kit import one, two, big, count, vs, jar, bridge, calendar, YEL
+
+VIDEOS = [
+dict(slug="01-he-saved-100-and-lost-100", TYPE="psychology", TITLE=["HE SAVED $100", "AND LOST $100"], SUBTITLE="THE PRICE TAG TRICK",
+ YT_TITLE="He Saved $100 and Lost $100",
+ THUMB=dict(lines=["50% OFF?", "YOU LOST $100"], scene=one(None, "shrug", "bag", "SALE")),
+ CAPTION="What was the last thing you bought just because it was on sale? 🏷️", TAGS="#psychology #money #anchoring #shopping #mindset",
+ BEATS=[
+ ("He walked past a shop window and saw a jacket at half price.", one("HALF PRICE", "point", "box", "JACKET")),
+ ("The tag said two hundred dollars, crossed out. Now only one hundred.", vs("WAS", 200, "NOW", 100, "THE TAG")),
+ ("He did not need a jacket. He had three at home.", one("3 AT HOME", "shrug", tagtxt="BUT...")),
+ ("But his brain whispered, you are saving one hundred dollars.", big("SAVE $100!")),
+ ("So he bought it, and walked out feeling like a winner.", one("WINNER?", "up", "bag", "JACKET", bounce=True)),
+ ("Then he checked his balance. It was not up by a hundred. It was down by a hundred.", count(0, 100, "BALANCE CHANGE", "DOWN, NOT UP", "-${:,.0f}", YEL)),
+ ("This trick is called anchoring.", big("ANCHORING")),
+ ("The first number you see becomes the one you judge everything against.", two("THE FIRST NUMBER", "$200", "$100", "up", "stand")),
+ ("Take the old price away, and it is just a one hundred dollar jacket.", count(200, 100, "NO OLD PRICE", "A $100 JACKET")),
+ ("Restaurants can do it too, with one very expensive bottle at the top of the menu.", one("TOP OF THE MENU", "hold", "cup", "$90")),
+ ("It may not be there to sell. It makes the next one look cheap.", two("LOOKS CHEAP NOW", "$90", "$45", "stand", "point", divider=True)),
+ ("So before you pay, cover the old price with your thumb.", one("COVER IT", "point", "phone", "???")),
+ ("Then ask, would I pay this if it had never been on sale?", big("STILL WANT IT?", "IF IT WAS NEVER ON SALE")),
+ ("If yes, enjoy it. If not, you just saved one hundred dollars for real.", jar("SAVED FOR REAL", 0.8, "$100")),
+ ("Send this to the friend who only buys things on sale.", one("SEND THIS", "point", "phone", hcol=YEL)),
+ ]),
+dict(slug="02-no-complaining-for-7-days", TYPE="best-friend challenge", TITLE=["NO COMPLAINING", "FOR 7 DAYS"], SUBTITLE="EVERY COMPLAINT COSTS $1",
+ YT_TITLE="No Complaining for 7 Days (It Costs $1 Each)",
+ THUMB=dict(lines=["$1 PER", "COMPLAINT"], scene=jar(None, 0.85, "", coins=0)),
+ CAPTION="How much would you owe by Tuesday? Be honest. 😅", TAGS="#challenge #bestfriend #mindset #psychology #7daychallenge",
+ BEATS=[
+ ("You and your best friend have seven days to stop complaining.", two("7 DAYS", "YOU", "FRIEND")),
+ ("Every complaint costs one dollar, and it goes in the jar.", jar("$1 EACH", 0.2, "COMPLAINTS", coins=2)),
+ ("Traffic. One dollar. The weather. One dollar. Monday. One dollar.", count(0, 3, "MONDAY, 9 AM", "ALREADY")),
+ ("By lunch, you realize you do it without even noticing.", one("BY LUNCH", "shrug", tagtxt="OOPS")),
+ ("Your friend is worse. They complained about the rule.", big("THAT COUNTS", "ONE MORE DOLLAR")),
+ ("Day two is brutal. There is already fourteen dollars in there.", jar("DAY 2", 0.6, "$14")),
+ ("Then something shifts. You start catching it before it comes out.", one("DAY 3", "hold", tagtxt="ALMOST SAID IT")),
+ ("And you are left with two choices. Fix the problem, or let it go.", two("TWO CHOICES", "FIX IT", "LET IT GO", "point", "up", divider=True)),
+ ("The cold coffee? You ask for a new one.", one("FIX IT", "point", "cup")),
+ ("The rain? You let it go.", one("LET IT GO", "up", tagtxt="JUST RAIN")),
+ ("By day five, you get through a whole morning without paying.", calendar("DAY 5", 7, 5)),
+ ("By day seven, you have paid nine dollars. Your friend has paid sixteen.", vs("YOU", 9, "FRIEND", 16, "DAY 7", rcol=YEL)),
+ ("That is twenty five dollars in the jar, and the winner picks dinner.", count(0, 25, "IN THE JAR", "WINNER PICKS DINNER")),
+ ("But here is the real prize. You learn that saying a problem is not solving it.", big("SAYING IT", "IS NOT SOLVING IT")),
+ ("So pick one thing you always complain about, and fix it today.", bridge("FIX ONE TODAY", 8)),
+ ("Send this to the friend who would be broke by Tuesday.", one("SEND THIS", "point", "phone", hcol=YEL)),
+ ]),
+]
